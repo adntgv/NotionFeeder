@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-notion-bg text-gray-100 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-notion-accent text-white font-semibold rounded-lg 
+           hover:bg-blue-500 transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-notion-accent focus:ring-offset-2 focus:ring-offset-notion-bg
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 bg-notion-surface text-gray-300 font-semibold rounded-lg border border-notion-border
+           hover:bg-notion-hover hover:text-white transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-notion-border focus:ring-offset-2 focus:ring-offset-notion-bg;
+  }
+  .card {
+    @apply bg-notion-card border border-notion-border rounded-xl p-6 
+           hover:border-notion-muted/30 transition-colors duration-200;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-notion-surface border border-notion-border rounded-lg 
+           text-gray-100 placeholder-notion-muted
+           focus:outline-none focus:ring-2 focus:ring-notion-accent focus:border-transparent
+           transition-all duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-300 mb-1.5;
+  }
+}
+
+/* Drag and drop styles */
+.dragging {
+  @apply opacity-50 scale-95;
+}
+
+.drag-over {
+  @apply border-notion-accent border-dashed bg-notion-accent/5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-notion-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-notion-muted;
+}
